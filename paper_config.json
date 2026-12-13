@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "data": {
+    "root": "data",
+    "train_file": "train.pkl",
+    "reference_file": "reference.pkl",
+    "validation_file": "validation.pkl",
+    "test_file": "test.pkl",
+    "input_size": 1024,
+    "num_clients": 30,
+    "alpha": 0.1,
+    "ensure_class_coverage": true
+  },
+  "model": {"name": "two_nn", "hidden_size": 256},
+  "training": {
+    "rounds": 50,
+    "client_fraction": 1.0,
+    "client_workers": 1,
+    "local_epochs": 5,
+    "batch_size": 128,
+    "optimizer": {"name": "adam", "lr": 0.001, "weight_decay": 0.0001},
+    "global_lr": 1.0
+  },
+  "reference": {"refresh_every": 1},
+  "robustness": {
+    "clipping": {"multiplier": 5.0, "epsilon": 1e-12},
+    "semantic": {"task_conditioning": true},
+    "geometry": {"signature_dim": 8, "epsilon": 0.001, "residual_weight": 0.25},
+    "reputation": {
+      "mixture": {"epsilon_z": 1e-8, "nu": 5, "regularization": 0.0001, "max_iter": 100, "tol": 1e-5},
+      "alpha0": 4, "beta0": 1, "anomaly_alpha0": 1, "anomaly_beta0": 1,
+      "hazard": 0.1, "max_run_length": 20, "tau_rep": 0.9
+    },
+    "aggregation": {"mode": "full", "max_weight": 0.2, "kappa_w": 2.0, "coverage": {"regularization": 1.0}},
+    "validation": {"scales": [1.0, 0.5, 0.25, 0.0], "absolute_tolerance": 0.0001}
+  },
+  "attack": {"enabled": false, "fraction": 0.3, "profile": {"base_attack": "lie"}}
+}
